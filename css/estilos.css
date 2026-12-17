@@ -1,15 +1,475 @@
-/* Projeto de CSS · Escreve aqui as tuas regras. Esta folha é carregada depois do Bootstrap. */
+:root {
+  /* Cores partilhadas pela página; as variáveis facilitam manter o tema consistente. */
+  --cor-fundo: #ffffff;
+  --cor-superficie: #101b2c;
+  --cor-escura: #101b2c;
+  --cor-texto: #ffffff;
+  --cor-secundaria: #526174;
+  --cor-destaque: #b7ee7d;
+  --cor-linha: #000000;
+  --cor-outline: #4f8cff;
+  --bs-body-color: var(--cor-texto);
+  --bs-body-bg: var(--cor-fundo);
+}
 
-/* 1. Identidade visual, tipografia e ligações */
+/* Estilos base da página e imagem de fundo com uma camada escura para melhorar a leitura. */
+body {
+  margin: 0;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  background-image: linear-gradient(rgb(8 16 30 / 32%), rgb(8 16 30 / 32%)), url("../img/background.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
 
-/* 2. Espaçamento, margens, limites e áreas da página */
+/* Aparência comum das ligações, incluindo uma transição discreta ao interagir. */
+a {
+  color: #355f27;
+  text-underline-offset: 3px;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
 
-/* 3. Apresentação com Flexbox */
+a:hover {
+  color: #243f1c;
+}
 
-/* 4. Grelha e cartões */
+/* Indica visualmente qual ligação ou botão está selecionado pelo teclado. */
+a:focus-visible,
+button:focus-visible {
+  outline: 5px solid var(--cor-outline);
+  outline-offset: 3px;
+}
 
-/* 5. Imagens e legendas */
+.cabecalho {
+  color: #f5f7fa;
+  background: var(--cor-escura);
+}
 
-/* 6. Navbar, perguntas e controlos da galeria */
+/* Regras da barra de navegação e dos seus elementos. */
+.cabecalho .navbar {
+  min-height: 72px;
+  padding: 12px 0;
+}
 
-/* 7. Estados de interação e ajustes para diferentes ecrãs */
+.cabecalho .container-fluid {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+}
+
+.cabecalho .navbar-brand {
+  color: #f5f7fa;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.cabecalho .navbar-brand:hover,
+.cabecalho .navbar-brand:focus-visible {
+  color: var(--cor-destaque);
+}
+
+.cabecalho .navbar-nav {
+  gap: 8px;
+}
+
+.cabecalho .nav-link {
+  padding: 8px 12px;
+  color: #c1ccda;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.cabecalho .nav-link:hover {
+  color: #fff;
+  background: #1c2b40;
+}
+
+.cabecalho .nav-link:focus-visible {
+  color: var(--cor-destaque);
+  outline-color: var(--cor-outline);
+}
+
+.navbar-toggler {
+  border-color: #536176;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 5px rgb(79 140 255 / 35%);
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Espaçamento geral da área principal da página. */
+.pagina {
+  padding-top: 24px;
+  padding-bottom: 36px;
+}
+
+.apresentacao {
+  /* Alinha o texto e a imagem lado a lado; em ecrãs menores passam a ficar empilhados. */
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 42px;
+  margin-bottom: 28px;
+  padding: 36px;
+  color: #f4f7fb;
+  background: var(--cor-escura);
+  border-radius: 14px;
+}
+
+.texto-abertura {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.texto-abertura h1 {
+  max-width: 650px;
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+/* Limita a largura do texto para manter linhas confortáveis de ler. */
+.texto-abertura p {
+  max-width: 600px;
+  margin: 0 0 22px;
+  color: #c2ccda;
+  font-size: 1rem;
+}
+
+.acao {
+  /* Botão de chamada à ação destacado em relação ao restante conteúdo. */
+  display: inline-block;
+  padding: 11px 17px;
+  color: #172310;
+  background: var(--cor-destaque);
+  border: 2px solid var(--cor-destaque);
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.acao:hover {
+  color: #172310;
+  background: #d0f6aa;
+  border-color: #d0f6aa;
+}
+
+.acao:focus-visible {
+  outline-color: var(--cor-outline);
+}
+
+.foto-capa {
+  /* A imagem adapta-se ao espaço disponível sem distorcer as suas proporções. */
+  display: block;
+  flex: 0 1 42%;
+  width: 42%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+#destaques,
+#galeria,
+#duvidas {
+  /* Estilo partilhado pelos painéis de destaques, galeria e perguntas frequentes. */
+  margin-bottom: 28px;
+  padding: 30px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-linha);
+  border-radius: 14px;
+}
+
+#destaques > h2,
+#galeria > h2,
+#duvidas > h2 {
+  margin: 0 0 22px;
+  color: var(--cor-texto);
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 740;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.grelha-destaques {
+  /* Mantém o espaçamento horizontal e vertical entre os cartões Bootstrap. */
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 1.5rem;
+}
+
+.destaque {
+  /* Cartão com conteúdo recortado e uma elevação subtil ao passar o rato. */
+  overflow: hidden;
+  height: 100%;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-linha);
+  border-radius: 11px;
+  box-shadow: 0 3px 12px rgb(16 27 44 / 5%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.destaque:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgb(16 27 44 / 10%);
+}
+
+.foto-cartao {
+  /* Mantém uma proporção uniforme para as imagens dos cartões. */
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #e8edf2;
+}
+
+.conteudo-cartao {
+  padding: 20px;
+}
+
+.conteudo-cartao h3 {
+  margin: 0 0 10px;
+  color: var(--cor-texto);
+  font-size: 1.15rem;
+  font-weight: 720;
+  line-height: 1.3;
+}
+
+.conteudo-cartao p {
+  margin: 0 0 18px;
+  color: #c2ccda;
+  font-size: 0.94rem;
+}
+
+.ligacao-cartao {
+  /* Estilo do link de ação apresentado em cada cartão. */
+  display: inline-block;
+  align-self: flex-start;
+  color: var(--cor-destaque);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+}
+
+.ligacao-cartao:hover {
+  color: #d0f6aa;
+}
+
+.diapositivo {
+  /* Moldura visual de cada imagem e respetiva legenda na galeria. */
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: #f7f9fc;
+  border: 1px solid var(--cor-linha);
+  border-radius: 10px;
+}
+
+.foto-galeria {
+  /* Preenche a área da galeria sem barras, preservando as proporções da imagem. */
+  display: block;
+  width: 100%;
+  height: clamp(220px, 42vw, 420px);
+  margin-inline: auto;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.diapositivo figcaption {
+  padding: 13px 8px 3px;
+  color: var(--cor-escura);
+  font-size: 1rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.controlos-galeria {
+  /* Centra os botões de navegação da galeria e separa-os entre si. */
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.controlos-galeria button {
+  /* Aparência base dos controlos para avançar ou recuar na galeria. */
+  min-width: 110px;
+  padding: 9px 16px;
+  color: var(--cor-escura);
+  background: #edf2f7;
+  border: 1px solid #cbd5df;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.controlos-galeria button:hover {
+  color: #172310;
+  background: var(--cor-destaque);
+  border-color: #9dc96c;
+}
+
+.controlos-galeria button:focus-visible {
+  outline-offset: 2px;
+}
+
+.accordion-item {
+  /* Arredonda e recorta cada pergunta do acordeão do Bootstrap. */
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 1px solid var(--cor-linha) !important;
+  border-radius: 8px !important;
+}
+
+.accordion-button {
+  color: var(--cor-escura);
+  background: #f7f9fc;
+  font-weight: 650;
+}
+
+.accordion-button:not(.collapsed) {
+  /* Destaca a pergunta atualmente aberta. */
+  color: #294d1d;
+  background: #edf7e6;
+  box-shadow: inset 0 -1px 0 var(--cor-linha);
+}
+
+.accordion-button:focus {
+  border-color: #a4ca85;
+  box-shadow: 0 0 0 5px rgb(79 140 255 / 35%);
+}
+
+.accordion-body {
+  /* Contraste e espaçamento para facilitar a leitura das respostas. */
+  color: var(--cor-secundaria);
+  background: #fff;
+  line-height: 1.75;
+}
+
+.rodape {
+  /* Rodapé escuro, com conteúdo centrado e largura alinhada com a página. */
+  padding: 25px max(16px, calc((100% - 1140px) / 2));
+  color: #d6deea;
+  background: var(--cor-escura);
+  text-align: center;
+}
+
+.rodape p {
+  margin: 0 0 7px;
+}
+
+.rodape a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--cor-destaque);
+  font-weight: 650;
+}
+
+.rodape a:hover {
+  color: #d0f6aa;
+}
+
+@media (max-width: 991.98px) {
+  /* Em tablets, o menu ganha espaço vertical e a apresentação passa a uma coluna. */
+  .cabecalho .navbar-collapse {
+    padding-top: 12px;
+  }
+
+  .cabecalho .navbar-nav {
+    gap: 2px;
+  }
+
+  .cabecalho .nav-link {
+    padding-inline: 8px;
+  }
+
+  .apresentacao {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .texto-abertura,
+  .foto-capa {
+    width: 100%;
+    max-width: none;
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Reduz os espaços em telemóveis para aproveitar melhor a área disponível. */
+  .pagina {
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+
+  .apresentacao {
+    margin-bottom: 18px;
+    padding: 24px;
+  }
+
+  .texto-abertura h1 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+  }
+
+  #destaques,
+  #galeria,
+  #duvidas {
+    margin-bottom: 18px;
+    padding: 22px;
+  }
+
+  .conteudo-cartao {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 420px) {
+  /* Ajustes adicionais para ecrãs estreitos, incluindo botões flexíveis na galeria. */
+  .apresentacao {
+    padding: 20px;
+  }
+
+  #destaques,
+  #galeria,
+  #duvidas {
+    padding: 18px;
+  }
+
+  .controlos-galeria {
+    gap: 8px;
+  }
+
+  .controlos-galeria button {
+    min-width: 0;
+    flex: 1;
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Respeita a preferência do sistema por movimento reduzido. */
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
